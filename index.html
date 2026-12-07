@@ -170,6 +170,13 @@ ul.plain{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;f
 .ev-photo{width:100%;max-height:260px;object-fit:cover;border-radius:6px;margin:6px 0}
 .lt-opt small{display:block;color:var(--await);font-size:12px;margin-top:2px}
 .dlg-card .btnrow{margin-top:8px}
+.dlg-card select{font:inherit;font-size:15px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);margin-left:6px}
+.lt-row select{display:block;width:100%;margin:0;box-sizing:border-box}
+.nps-q,.nps-ans{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0;background:var(--bg)}
+.nps-qn{font:600 12px/1 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--accent);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.nps-qt{margin:6px 0 8px;font-size:14px;color:var(--muted)}
+.nps-q .lt-lab{margin-top:10px}
+.nps-cp{padding:4px 9px;font-size:12px}
 @media (max-width:600px){.lt-row{grid-template-columns:1fr}.dlg{padding:0}.dlg-card{border-radius:0;padding:18px 16px 24px;min-height:100%}.dlg-card h2{font-size:22px}}
 body.dlg-open{overflow:hidden}
 </style>
@@ -205,6 +212,7 @@ body.dlg-open{overflow:hidden}
     <button role="tab" aria-selected="false" data-tab="unknowns">Awaiting</button>
     <button role="tab" aria-selected="false" data-tab="objections">Objections</button>
     <button role="tab" aria-selected="false" data-tab="respond">Respond</button>
+    <button role="tab" aria-selected="false" data-tab="nps">Data centre response</button>
     <button role="tab" aria-selected="false" data-tab="letter">Write a letter</button>
     <button role="tab" aria-selected="false" data-tab="evidence">Add evidence</button>
     <button role="tab" aria-selected="false" data-tab="docs">Documents</button>
@@ -233,7 +241,8 @@ body.dlg-open{overflow:hidden}
       <h2>Checking your own area</h2>
       <ul class="plain">
         <li><b>Near me tab:</b> enter a postcode, or press <i>Use my location</i> (your browser will ask permission first). You'll see straight-line distances to the solar areas, the data centre zone, the substations, the overhead line and the site boundary.</li>
-        <li><b>Write a letter</b> tab, or <b>Write a response letter</b> in the Near me tab after a postcode, drafts a letter built from your location, the concerns you choose and your own words, ready to print, sign and post. Check and edit it before you send it.</li>
+        <li><b>Data centre response</b> tab: summarises the government's draft National Policy Statement for Data Centres and drafts your answers to its consultation questions (closes 8 January 2027), ready to paste into the online survey or send by email or post.</li>
+        <li><b>Write a letter</b> tab, or <b>Write a response letter</b> in the Near me tab after a postcode, drafts a letter about the scheme built from your location, the concerns you choose and your own words. The developer's consultation has closed, so keep it for the Planning Inspectorate stage or send it to your MP. Check and edit it before you use it.</li>
         <li>From there, <b>Street View facing it</b> opens Google Street View at that spot, pointing towards the nearest part of the scheme. <b>Stand here in 3D</b> drops you to eye level on this map.</li>
         <li><b>Villages tab:</b> 45 nearby villages, sorted by distance to the site boundary. Tap one to zoom to it on the flat map, framed with the nearest part of the scheme, and see its distances. Use <i>Stand here in 3D</i> for an eye-level view.</li>
       </ul>
@@ -242,7 +251,7 @@ body.dlg-open{overflow:hidden}
         <li><b>Facts:</b> key figures, maximum heights, design commitments and the timeline.</li>
         <li><b>Awaiting:</b> what the developer hasn't published yet, and the presumptions this map makes.</li>
         <li><b>Objections:</b> issues people may raise, with what the documents say and the developer's position.</li>
-        <li><b>Respond:</b> deadlines, postal and email addresses for the scheme consultation and the government's data centre policy consultation.</li>
+        <li><b>Respond:</b> what is open now, deadlines and addresses: the government's data centre policy consultation (closes 8 January 2027), the Planning Inspectorate stage and your MP.</li>
         <li><b>Documents:</b> links to the official documents online.</li>
         <li><b>Local info:</b> parish council pages and local campaigns about Longmarsh.</li>
         <li><b>Download</b> (Map tab): the map data as GeoJSON, for use in GIS software.</li>
@@ -346,14 +355,14 @@ body.dlg-open{overflow:hidden}
 
     <section data-panel="objections" hidden>
       <p>Grounds people may raise about the scheme. Each one shows what the published documents say, the developer's position and points to raise. Tap a heading to open it.</p>
-      <div class="awaitbox"><p>The strongest responses are specific: a place, an effect, a policy and a change you want. Most points can go to the developer now (closes 26 November 2026), and to the Planning Inspectorate once the application has been submitted and accepted. Points about national policy, such as farmland or how data centres are approved, also belong in the government's data centre consultation (closes 8 January 2027). See <b>Respond</b>. This is not legal advice.</p></div>
+      <div class="awaitbox"><p>The strongest responses are specific: a place, an effect, a policy and a change you want. The developer's consultation closed on 26 November 2026. Points about national policy, such as farmland, flood risk and how data centres are approved, can go to the government's data centre consultation now (closes 8 January 2027, see <b><a href="#" data-goto="nps">Data centre response</a></b>). Everything else can go to the Planning Inspectorate once the application has been submitted and accepted (expected from April 2027). This is not legal advice.</p></div>
         <details class="ground"><summary><b>Loss of prime farmland (best and most versatile land)</b><span class="doc-chip">In the documents</span></summary><div class="gbody">
           <p><span class="lbl">The issue</span>Much of the site is predicted to be "best and most versatile" (BMV) farmland, which policy defines as Grades 1, 2 and 3a. The draft data centre policy says poorer-quality land should be used where possible.</p>
           <p><span class="lbl">What the documents say</span>Walpole substation land is all predicted Grade&nbsp;1. Most of the Western Site, where the data centre goes, is Grade&nbsp;2 and 3a, with some Grade&nbsp;1. The Eastern Cable Route is mostly Grade&nbsp;2 and 3a, with Grade&nbsp;1 east of the River Great Ouse. The Eastern Site is Grade&nbsp;2 and 3b in the west and mostly 3a in the east. These are <i>predictive</i> grades from a national map; the developer plans field soil surveys. The draft data centre policy says that if significant development of farmland is necessary, poorer land (3b, 4, 5) should be used where possible, and that the Secretary of State should ensure higher-quality land has been avoided where possible. The borough's Local Plan (Policy LP24, as quoted in the Scoping Report) says the council will seek to protect productive and BMV land, and that applications for other uses that would adversely affect it are likely to be refused unless the benefits outweigh its loss.</p>
           <p><span class="lbl">Official map, measured</span>On Defra's Predictive ALC Map for England (the map the Scoping Report uses), about 87% of the land inside the site boundary is predicted to be BMV: roughly 9% Grade&nbsp;1, 38% Grade&nbsp;2 and 40% Grade&nbsp;3a, with 11% Grade&nbsp;3b. About 85% of the solar areas and all of the data centre zone are predicted BMV. These are this viewer's measurements of a predictive map, not field survey results. Turn on <i>Agricultural land grade</i> in the Map tab to see it.</p>
           <p><span class="lbl">Developer\'s position</span>About 85% of land within 6.7&nbsp;km of Walpole substation, and about 95% within 20&nbsp;km, is BMV, so there is little alternative near the grid connection. After 60 years the solar land would be restored so it could return to farming.</p>
           <p><span class="lbl">Points to raise</span>The data centre, Western substation and batteries, Walpole substation and Western overhead line are treated as permanent development, so no return to farming is proposed for that land. Ask for the field-survey results, the area of each grade under permanent and under temporary development, and evidence that poorer land was considered. National food security is also in scope: the developer has said it will assess it.</p>
-          <p class="src">Scoping Report §14.4.5–14.4.6, §4.5.4, §5.6.4 (KL&amp;WN Local Plan Policy LP24); draft Data Centres NPS paras 362 and 379</p></div></details>
+          <p class="src">Scoping Report §14.4.5–14.4.6, §4.5.4, §5.6.4 (KL&amp;WN Local Plan Policy LP24); draft Data Centres NPS paras 359 and 376</p></div></details>
         <details class="ground"><summary><b>Site chosen because the land was available (land ownership)</b><span class="await-chip">Subject to clarification</span></summary><div class="gbody">
           <p><span class="lbl">The issue</span><b>The published documents do not say who owns the land.</b> It has been suggested locally that much of it may be in a single ownership. This has not been confirmed and should not be relied on.</p>
           <p><span class="lbl">What the documents say</span>Site selection was influenced by grid capacity at Walpole, "availability of suitable land", distance from population centres and access to A-roads. The developer says it is holding "landowner discussions" and refers to "landowners" in the plural.</p>
@@ -364,7 +373,7 @@ body.dlg-open{overflow:hidden}
           <p><span class="lbl">The issue</span>A data centre is not automatically a nationally significant project. It can enter this process only through a direction from the Secretary of State under Section 35 of the Planning Act 2008, so that it can be decided in the same application as the solar farm.</p>
           <p><span class="lbl">What the documents say</span>The developer has submitted a request for a Section 35 direction for the data centre campus. The draft policy says data centres of at least 100&nbsp;MW of IT load are likely to be considered suitable for direction. That policy is still a draft: its consultation closes 8 January 2027 and Parliament's scrutiny runs to 17 February 2027.</p>
           <p><span class="lbl">Developer's position</span>Co-locating the campus means solar power reaches it at low cost, which reduces demand on the grid.</p>
-          <p><span class="lbl">Points to raise</span>Whether a 1&nbsp;GW hyperscale data centre on farmland should be decided together with a solar scheme, and under a policy that has not yet been finalised. Make this point in <b>both</b> consultations (see the Respond tab).</p>
+          <p><span class="lbl">Points to raise</span>Whether a 1&nbsp;GW hyperscale data centre on farmland should be decided together with a solar scheme, and under a policy that has not yet been finalised. Make this point in the government's data centre consultation now (see the Data centre response tab), and to the Planning Inspectorate later.</p>
           <p class="src">Scoping Report §1.4.5; draft Data Centres NPS paras 24–25 and 39; Leaflet p12</p></div></details>
         <details class="ground"><summary><b>Scale and permanence of the data centre</b><span class="doc-chip">In the documents</span></summary><div class="gbody">
           <p><span class="lbl">The issue</span>This is a hyperscale campus of about 1&nbsp;GW: up to 10 buildings up to 25&nbsp;m tall (including rooftop plant) on up to 70&nbsp;ha, built in phases over about 10 years from 2029.</p>
@@ -379,7 +388,7 @@ body.dlg-open{overflow:hidden}
           <p><span class="lbl">Developer\'s position</span>Flood risk will be assessed with the Environment Agency, the Lead Local Flood Authority and the Internal Drainage Boards.</p>
           <p><span class="lbl">Surface water</span>Flood zones cover rivers and the sea only. Flooding from heavy rain is mapped separately in the Environment Agency's <i>Risk of Flooding from Surface Water</i>, which the Scoping Report lists as a data source. It shows rainfall flow paths and ponding across parts of the Eastern Site and around Fincham. Turn on <i>Surface water flood risk</i> in the Map tab and zoom in to see it.</p>
           <p><span class="lbl">Points to raise</span>Exactly where the data centre buildings sit in relation to the flood zones (including the Zone&nbsp;1 area), how the Sequential Test has been applied, and how the buildings would stay safe over their lifetime.</p>
-          <p class="src">Scoping Report §13.4.52; draft Data Centres NPS para 312</p></div></details>
+          <p class="src">Scoping Report §13.4.52; draft Data Centres NPS para 309</p></div></details>
         <details class="ground"><summary><b>Landscape and new overhead lines</b><span class="doc-chip">In the documents</span></summary><div class="gbody">
           <p><span class="lbl">The issue</span>About 14&nbsp;km of new overhead line: about 7&nbsp;km on towers up to 50&nbsp;m, and about 7&nbsp;km on towers up to 35&nbsp;m. Add about 1,400&nbsp;ha of solar areas (measured from the layout plan) with panels up to 4.5&nbsp;m high, fencing and CCTV poles.</p>
           <p><span class="lbl">What the documents say</span>The visibility study (ZTV) used towers of 50&nbsp;m and 35&nbsp;m and a 25&nbsp;m data centre. The Western line would run between existing overhead lines. The Eastern line runs south of the existing Walpole–Norwich line.</p>
@@ -457,28 +466,33 @@ body.dlg-open{overflow:hidden}
     </section>
 
     <section data-panel="respond" hidden>
-      <p>There are two separate consultations. One is about this scheme. The other is about national planning policy for all large data centres, which would be used when deciding schemes like this one. They are run by different organisations, so respond to each separately.</p>
+      <p>The developer's consultation closed on 26 November 2026. What is open now is the government's consultation on national policy for large data centres, which would be used to judge the Longmarsh data centre. The scheme itself goes to the Planning Inspectorate next, where you can comment once the application is accepted.</p>
 
       <div class="card">
-        <div class="eyebrow">This scheme · run by the developer</div>
-        <h3>Longmarsh Green Energy consultation</h3>
-        <div class="deadline">Closes 11.59pm, Thursday 26 November 2026</div>
-        <p>EPL Norfolk Limited's pre-application consultation. It covers the layout, access, construction routes, screening, biodiversity and community benefits. The developer says feedback will help refine its proposals before it submits its application to the Planning Inspectorate (expected April 2027).</p>
+        <div class="eyebrow">Open now · national policy · run by government</div>
+        <h3>Draft National Policy Statement for Data Centres</h3>
+        <div class="deadline">Closes 11.59pm, Friday 8 January 2027</div>
+        <p>The Department for Business, Innovation, Science and Trade is consulting on the policy that the Planning Inspectorate and the Secretary of State would use to judge large data centre applications. The government particularly wants to hear from local communities where data centres are being considered. Answer its questions directly, and say whether you're responding as an individual or for an organisation.</p>
         <dl class="ways">
-          <dt>Post</dt><dd><div class="addr" id="a-lm">Freepost LONGMARSH GREEN ENERGY</div><small>No stamp or further address needed.</small></dd>
-          <dt>Email</dt><dd><span style="user-select:all">info@longmarshgreenenergy.co.uk</span></dd>
-          <dt>Online</dt><dd><a href="https://longmarshgreenenergy.co.uk/feedback" target="_blank" rel="noopener">longmarshgreenenergy.co.uk/feedback</a></dd>
-          <dt>Form</dt><dd><a href="https://longmarshgreenenergy.co.uk/wp-content/uploads/2026/09/longmarsh-green-consultation-feedback-form.pdf" target="_blank" rel="noopener">Printable feedback form (PDF)</a></dd>
-          <dt>Phone</dt><dd><span style="user-select:all">0800 246 1782</span></dd>
+          <dt>Online</dt><dd><a href="https://www.smartsurvey.co.uk/t/NPSConsultation2026/" target="_blank" rel="noopener">Respond online (preferred)</a></dd>
+          <dt>Email</dt><dd><span style="user-select:all">datacentrenps@dsit.gov.uk</span><br><small>Suggested subject: "Draft NPS for Data Centres — Longmarsh Green Energy (EN0110048)".</small></dd>
+          <dt>Post</dt><dd><div class="addr" id="a-nps">Data Centre Growth Policy Team
+Department for Business, Innovation, Science and Trade
+2nd Floor
+22 Whitehall
+London
+SW1A 2EG</div></dd>
+          <dt>Formats</dt><dd>For a paper copy, braille or large print, email <span style="user-select:all">digital@businessandtrade.gov.uk</span></dd>
         </dl>
-        <button class="btn copy" data-copy="a-lm">Copy address</button>
+        <div class="btnrow"><a class="btn primary" href="#" data-goto="nps">Summary and response writer</a><button class="btn copy" data-copy="a-nps">Copy address</button></div>
+        <p class="src">Parliament's scrutiny period for the draft runs from 28 October 2026 to 17 February 2027 (draft NPS, para 39).</p>
       </div>
 
       <div class="card">
-        <div class="eyebrow">This scheme · the decision-maker</div>
+        <div class="eyebrow">Next · this scheme · the decision-maker</div>
         <h3>Planning Inspectorate (EN0110048)</h3>
-        <div class="deadline">Formal comments open after the application is accepted</div>
-        <p>The project is at pre-application stage, so the Inspectorate isn't taking representations yet. Once the application is submitted and accepted, you can register as an interested party and comment during the examination. Until then, sign up for updates.</p>
+        <div class="deadline">Formal comments open after the application is accepted (application expected April 2027)</div>
+        <p>The project is at pre-application stage, so the Inspectorate isn't taking representations yet. It published its Scoping Opinion on 3 December 2026. Once the application is submitted and accepted, you can register as an interested party and comment during the examination. Until then, sign up for updates.</p>
         <dl class="ways">
           <dt>Updates</dt><dd><a href="https://national-infrastructure-consenting.planninginspectorate.gov.uk/projects/EN0110048/get-updates/start" target="_blank" rel="noopener">Get email updates on EN0110048</a></dd>
           <dt>Email</dt><dd><span style="user-select:all">longmarshgreenenergy@planninginspectorate.gov.uk</span><br><small>Put "Longmarsh Green Energy" in the subject line.</small></dd>
@@ -488,40 +502,133 @@ body.dlg-open{overflow:hidden}
       </div>
 
       <div class="card">
+        <div class="eyebrow">Any time · your representative</div>
+        <h3>Your MP</h3>
+        <p>Tell your MP how the scheme would affect you. A letter from the <b>Write a letter</b> tab is a good starting point.</p>
+        <dl class="ways">
+          <dt>Online</dt><dd><a href="https://www.writetothem.com/" target="_blank" rel="noopener">Find your MP by postcode (WriteToThem)</a></dd>
+        </dl>
+      </div>
+
+      <div class="card">
+        <div class="eyebrow">Closed · this scheme · run by the developer</div>
+        <h3>Longmarsh Green Energy consultation</h3>
+        <div class="deadline">Closed 11.59pm, Thursday 26 November 2026</div>
+        <p>EPL Norfolk Limited's pre-application consultation has closed. The developer says feedback will help refine its proposals before it applies to the Planning Inspectorate (expected April 2027). Keep a copy of anything you sent: you can make the same points to the Inspectorate later. For questions, the developer can still be contacted.</p>
+        <dl class="ways">
+          <dt>Email</dt><dd><span style="user-select:all">info@longmarshgreenenergy.co.uk</span></dd>
+          <dt>Phone</dt><dd><span style="user-select:all">0800 246 1782</span></dd>
+        </dl>
+      </div>
+
+      <h2>Writing a useful response</h2>
+      <ul class="plain">
+        <li><b>Data centre policy:</b> the <a href="#" data-goto="nps">Data centre response</a> tab summarises the draft and drafts an answer to each consultation question from your location and your own words.</li>
+        <li><b>The scheme:</b> enter your postcode in the Near me tab and press <i>Write a response letter</i> for a draft letter to keep for the Planning Inspectorate stage or send to your MP.</li>
+        <li>Put the project name and reference at the top: <b>Longmarsh Green Energy (EN0110048)</b>.</li>
+        <li>Be specific about where. The <b>Near me</b> tab gives your distance to each part of the scheme.</li>
+        <li>Say which element you mean (panels, data centre, overhead line, traffic, a footpath), what effect you expect, and what change you'd like. For the policy consultation, name the paragraph and what you want changed.</li>
+      </ul>
+      <p class="src">Sources: consultation leaflet p21–22; Planning Inspectorate project page; GOV.UK consultation page (checked 7 Dec 2026).</p>
+    </section>
+
+    <section data-panel="nps" hidden>
+      <h2>Data centre policy consultation <span class="pub-chip">Open now</span></h2>
+      <p>The government is consulting on the <b>draft National Policy Statement (NPS) for Data Centres</b>. Once designated, it is the policy the Planning Inspectorate and the Secretary of State would use to judge the Longmarsh data centre, so this is the consultation to respond to now. The developer's own consultation closed on 26 November 2026.</p>
+      <div class="card">
         <div class="eyebrow">National policy · run by government</div>
         <h3>Draft National Policy Statement for Data Centres</h3>
         <div class="deadline">Closes 11.59pm, Friday 8 January 2027</div>
-        <p>The Department for Business, Innovation, Science and Trade is consulting on the policy that the Planning Inspectorate and the Secretary of State would use to judge large data centre applications. The government particularly wants to hear from local communities where data centres are being considered. Say whether you're responding as an individual or for an organisation.</p>
-        <dl class="ways">
-          <dt>Online</dt><dd><a href="https://www.smartsurvey.co.uk/t/NPSConsultation2026/" target="_blank" rel="noopener">Respond online (preferred)</a></dd>
-          <dt>Email</dt><dd><span style="user-select:all">datacentrenps@dsit.gov.uk</span></dd>
-          <dt>Post</dt><dd><div class="addr" id="a-nps">Data Centre Growth Policy Team
+        <p>Run by the Department for Business, Innovation, Science and Trade. It is open to anyone, and the government says it particularly wants views from local communities where data centres are being considered. Responses are most useful when they answer the consultation's questions directly. Say whether you're responding as an individual or for an organisation.</p>
+        <div class="btnrow"><button class="btn primary" type="button" id="npsStart2">Draft my response</button><a class="btn" href="https://www.smartsurvey.co.uk/t/NPSConsultation2026/" target="_blank" rel="noopener">Respond online</a></div>
+      </div>
+
+      <h3 class="grp">Why it matters for Longmarsh</h3>
+      <ul class="plain">
+        <li>A data centre is not automatically a national infrastructure project. The Longmarsh developer has asked for a direction under section 35 of the Planning Act 2008 so the data centre can be decided alongside the solar scheme. The draft says data centres of at least 100&nbsp;MW of IT load are likely to be considered nationally significant (para 24). Longmarsh's is about 1&nbsp;GW.</li>
+        <li>The draft expects applications for "a data centre and accompanying energy generation", judged against this NPS and the energy NPSs together (para 33). That describes Longmarsh.</li>
+        <li>It starts from a <b>presumption of consent</b> (paras 81–84): if the requirements are met, consent is unlikely to be refused because of residual impacts, with three exceptions.</li>
+        <li>The draft is still going through Parliament: scrutiny runs from 28 October 2026 to 17 February 2027 (para 39). What it says can still change.</li>
+      </ul>
+
+      <h3 class="grp">What the draft says, topic by topic</h3>
+      <p class="note">Paragraph numbers refer to the draft NPS (October 2026) unless stated. This is a summary to help you find the right parts. Read the paragraphs themselves before you quote them.</p>
+      <details class="ground"><summary><b>Presumption of consent and its exceptions</b><span class="doc-chip">paras 81–86</span></summary><div class="gbody">
+        <p><span class="lbl">What it says</span>The Secretary of State should start with a presumption of consent (para 81). If the proposal meets the NPS, the mitigation hierarchy has been applied and legal requirements are met, a consent is unlikely to be refused unless other factors weigh against it (para 82). The exceptions (para 84) are: impacts on Habitats Sites that cannot be mitigated or compensated; residual impacts that present an unacceptable risk to human health and public safety, defence, irreplaceable habitats, or from flood or coastal erosion; and data centres in the Green Belt.</p>
+        <p><span class="lbl">For Longmarsh</span>Farmland grade, heritage settings and most flood risk aren't exceptions in themselves. Unless the residual flood risk is judged "unacceptable", the presumption applies. Consultation Question 8 asks about these exceptions.</p>
+      </div></details>
+      <details class="ground"><summary><b>Threshold and section 35</b><span class="doc-chip">paras 24–28</span></summary><div class="gbody">
+        <p><span class="lbl">What it says</span>Data centres of at least 100&nbsp;MW of rated IT load are likely to be considered nationally significant for a section 35 direction (para 24). Smaller ones should be directed only in exceptional circumstances (paras 25–26). Rated IT load is the maximum power available to the IT equipment (para 27).</p>
+        <p><span class="lbl">For Longmarsh</span>At about 1&nbsp;GW it is ten times the threshold. The threshold measures size only, not location or land. Questions 9 and 10.</p>
+      </div></details>
+      <details class="ground"><summary><b>Alternatives and site choice</b><span class="doc-chip">paras 87–96</span></summary><div class="gbody">
+        <p><span class="lbl">What it says</span>The government considered three alternatives to new data centres in England: upgrading existing sites, using more capacity overseas, or doing nothing (para 87), and concludes there is a clear need for new capacity (para 96).</p>
+        <p><span class="lbl">What it doesn't say</span>As far as this viewer can find, the draft has no test of where a data centre should go: no preference for previously developed or industrial land and no sequential test for choosing sites. The Appraisal of Sustainability compared policy and threshold options, not locations. Questions 6, 12 and 13.</p>
+      </div></details>
+      <details class="ground"><summary><b>Farmland (best and most versatile land)</b><span class="doc-chip">paras 359, 376</span></summary><div class="gbody">
+        <p><span class="lbl">What it says</span>Where significant development of farmland is necessary, poorer-quality land (Grades 3b, 4 and 5) should be used where possible. Where schemes are sited on best and most versatile land (Grades 1, 2 and 3a), applicants "should seek to minimise impacts" (para 359). The Secretary of State should make sure applicants have avoided higher-quality land where possible (para 376).</p>
+        <p><span class="lbl">Appraisal of Sustainability</span>Rates the effect on soils as minor negative and recommends that "should" becomes "shall" for best and most versatile land (non-technical summary, p8 and p17).</p>
+        <p><span class="lbl">For Longmarsh</span>On Defra's predictive map, about 87% of the land inside the site boundary, including all of the data centre zone, is predicted to be best and most versatile. Turn on <i>Agricultural land grade</i> in the Map tab.</p>
+      </div></details>
+      <details class="ground"><summary><b>Flood risk</b><span class="doc-chip">paras 292–315</span></summary><div class="gbody">
+        <p><span class="lbl">What it says</span>The sequential approach applies to the layout and design of the project (para 308). The Secretary of State must be satisfied that a flood risk assessment has been done and the Sequential and Exception Tests applied where required (para 309), and that the development will be safe for its lifetime without increasing flood risk elsewhere (para 310). The most vulnerable parts should be in the lowest-risk areas (para 311).</p>
+        <p><span class="lbl">For Longmarsh</span>Almost all of the data centre zone is in Flood Zone&nbsp;3 (tidal). Turn on <i>Flood Zones</i> in the Map tab.</p>
+      </div></details>
+      <details class="ground"><summary><b>Water and energy</b><span class="doc-chip">paras 120, 140, 417–421</span></summary><div class="gbody">
+        <p><span class="lbl">What it says</span>Applicants must show a Power Usage Effectiveness (PUE) of 1.3 or better (para 140). Data centres often use large amounts of water, mainly for cooling (para 417). Applicants should disclose annual and peak-day water use and explain how it shaped their location and cooling choice (para 419). An applicant that doesn't use water-saving technology must give reasons and offer mitigation or compensation (para 421). The cooling method and energy generation may be left undecided and assessed as a worst case (para 120).</p>
+        <p><span class="lbl">For Longmarsh</span>Ask to see water use, energy demand and the cooling method before the application. Question 11.</p>
+      </div></details>
+      <details class="ground"><summary><b>Noise, light and landscape</b><span class="doc-chip">paras 326–346, 378–388</span></summary><div class="gbody">
+        <p><span class="lbl">What it says</span>Large sites can have twenty or more diesel back-up generators, which can be very loud, and cooling and grid draw can cause a hum (para 380). A noise assessment covering construction and operation is required (para 381), but because noise is continuous and significant, the benefits of data centres are given overall priority (para 388). Artificial light is treated with dust, smoke and steam (paras 326–331). Large data centres can have significant visual impacts (para 335), and the design should minimise harm (para 345).</p>
+        <p><span class="lbl">What it doesn't say</span>This viewer found no night-time noise limits and no mention of dark skies. Question 12.</p>
+      </div></details>
+      <details class="ground"><summary><b>Heritage and wildlife</b><span class="doc-chip">paras 245–291</span></summary><div class="gbody">
+        <p><span class="lbl">What it says</span>Substantial weight goes to conserving designated heritage assets (para 285), harm needs clear and convincing justification (para 286), and harm to the most significant assets should be wholly exceptional (para 290). Irreplaceable habitats shouldn't be lost without wholly exceptional reasons (para 271).</p>
+        <p><span class="lbl">Habitats Regulations Assessment</span>The HRA couldn't rule out adverse effects on protected sites at plan level. It recommended that proposals shouldn't be permitted where adverse effects on a European or Ramsar site can't be objectively excluded (HRA p21), but the department didn't accept this, citing data centres' status as a critical national priority and consistency with EN-1 (HRA p26).</p>
+        <p><span class="lbl">For Longmarsh</span>Islington Heronry SSSI is inside the site boundary, Fincham Conservation Area abuts it, and Breckland SPA is about 2.1&nbsp;km away. Questions 8 and 13.</p>
+      </div></details>
+      <details class="ground"><summary><b>Jobs, community benefit, traffic and lifetime</b><span class="doc-chip">paras 59, 171, 393–414</span></summary><div class="gbody">
+        <p><span class="lbl">What it says</span>Investing in local communities is one of the five tests in the Data Centre Covenant, which data centres are encouraged, not required, to meet (para 59). Socio-economic impacts without supporting evidence won't be considered (para 397), and the Secretary of State may require an employment and skills plan (para 399). The Secretary of State may control HGV numbers and routes (para 410). Data centres are expected to operate for 15–20 years, with a longer life to be considered as a precaution (para 171).</p>
+        <p><span class="lbl">For Longmarsh</span>The data centre is treated as permanent and would be built in phases over about 10 years. Questions 7 and 12.</p>
+      </div></details>
+
+      <h3 class="grp">How to respond</h3>
+      <dl class="ways">
+        <dt>Online</dt><dd><a href="https://www.smartsurvey.co.uk/t/NPSConsultation2026/" target="_blank" rel="noopener">Respond online (preferred)</a></dd>
+        <dt>Email</dt><dd><a href="mailto:datacentrenps@dsit.gov.uk?subject=Draft%20NPS%20for%20Data%20Centres%20%E2%80%94%20Longmarsh%20Green%20Energy%20(EN0110048)">datacentrenps@dsit.gov.uk</a></dd>
+        <dt>Post</dt><dd><div class="addr" id="a-nps2">Data Centre Growth Policy Team
 Department for Business, Innovation, Science and Trade
 2nd Floor
 22 Whitehall
 London
-SW1A 2EG</div></dd>
-          <dt>Formats</dt><dd>For a paper copy, braille or large print, email <span style="user-select:all">digital@businessandtrade.gov.uk</span></dd>
-        </dl>
-        <button class="btn copy" data-copy="a-nps">Copy address</button>
-        <p class="src">Parliament's scrutiny period for the draft runs from 28 October 2026 to 17 February 2027 (draft NPS, para 39).</p>
+SW1A 2EG</div><button class="btn copy" data-copy="a-nps2" style="margin-top:6px">Copy address</button></dd>
+      </dl>
+
+      <h3 class="grp">Draft your response</h3>
+      <p>Builds a draft answer to each consultation question from the points you choose, where you live and your own words. Copy each answer into the online survey, or send the whole response by email or post.</p>
+      <form class="search" id="npspcform">
+        <label for="npspc" style="position:absolute;left:-9999px">Postcode</label>
+        <input id="npspc" placeholder="Postcode (optional), e.g. PE33 9EL" autocomplete="postal-code">
+        <button class="btn primary" type="submit">Start my response</button>
+      </form>
+      <div class="btnrow"><button class="btn" type="button" id="npsnopc">Start without a postcode</button></div>
+      <p class="note">A postcode adds your distance to the data centre zone and your flood zone. It is looked up with postcodes.io. Nothing you write leaves your browser.</p>
+
+      <h3 class="grp">The documents</h3>
+      <div class="doclist">
+        <a class="doc" href="https://assets.publishing.service.gov.uk/media/6ae37e6183b993d8d93eb7d4/draft-national-policy-statement-for-data-centres.pdf" target="_blank" rel="noopener"><b>Draft National Policy Statement for Data Centres</b><span>PDF · 857 KB · 94 pages</span><small>The draft policy (28 October 2026).</small></a>
+        <a class="doc" href="https://www.gov.uk/government/consultations/draft-national-policy-statement-for-data-centres/draft-national-policy-statement-for-data-centres-consultation-questions" target="_blank" rel="noopener"><b>Consultation questions</b><span>web</span><small>The 14 questions, as asked in the online survey.</small></a>
+        <a class="doc" href="https://assets.publishing.service.gov.uk/media/6ae0d62b7cf9b224890467ee/draft-national-policy-statement-for-data-centres-appraisal-of-sustainability-non-technical-summary.pdf" target="_blank" rel="noopener"><b>Appraisal of Sustainability: non-technical summary</b><span>PDF · 495 KB · 27 pages</span><small>The shortest way in to the appraisal's findings and recommendations.</small></a>
+        <a class="doc" href="https://assets.publishing.service.gov.uk/media/6ae0d511ee0b648ce3606277/draft-national-policy-statement-for-data-centres-appraisal-of-sustainability.pdf" target="_blank" rel="noopener"><b>Appraisal of Sustainability</b><span>PDF · 1.5 MB · 131 pages</span><small>The full appraisal against 13 sustainability objectives.</small></a>
+        <a class="doc" href="https://assets.publishing.service.gov.uk/media/6ae1cc73088f42d99bbe77d3/draft-national-policy-statement-for-data-centres-habitats-regulations-assessment.pdf" target="_blank" rel="noopener"><b>Habitats Regulations Assessment</b><span>PDF · 1 MB · 61 pages</span><small>Effects on protected wildlife sites, and the recommendation not accepted.</small></a>
+        <a class="doc" href="https://www.gov.uk/government/consultations/draft-national-policy-statement-for-data-centres" target="_blank" rel="noopener"><b>Consultation page</b><span>web</span><small>How to respond, confidentiality and data protection.</small></a>
       </div>
-
-      <h2>Writing a useful letter</h2>
-      <ul class="plain">
-        <li><b>Letter writer:</b> enter your postcode in the Near me tab and press <i>Write a response letter</i> for a draft built from your location and your own words.</li>
-        <li>Put the project name and reference at the top: <b>Longmarsh Green Energy (EN0110048)</b>.</li>
-        <li>Give your name and postcode so your comments can be linked to a place.</li>
-        <li>Be specific about where. The <b>Near me</b> tab gives your distance to each part of the scheme.</li>
-        <li>Say which element you mean (panels, data centre, overhead line, traffic, a footpath), what effect you expect, and what change you'd like.</li>
-        <li>For the national policy consultation, answer its questions directly. That is the format the government says is most useful.</li>
-      </ul>
-      <p class="src">Sources: consultation leaflet p21–22; Planning Inspectorate project page; GOV.UK consultation page (checked 29 Oct 2026).</p>
+      <p class="src">Sources: GOV.UK consultation page and questions; draft NPS for Data Centres (October 2026); Appraisal of Sustainability non-technical summary; Habitats Regulations Assessment (all read 7 December 2026). Longmarsh figures are from the Scoping Report and this viewer's measurements (see Objections).</p>
     </section>
-
     <section data-panel="letter" hidden>
       <h2>Write a letter <span class="await-chip">Work in progress</span></h2>
-      <p>Draft a response to the developer's consultation, built from where you live, the concerns you choose and your own words. You can then print it, sign it and post it, or copy it into an email.</p>
+      <p>Draft a letter about the scheme, built from where you live, the concerns you choose and your own words. You can print it, sign it and keep it, or copy it into an email.</p>
+      <div class="awaitbox"><p><b>The developer's consultation closed on 26 November 2026.</b> The letter is still useful: keep it for when you register with the Planning Inspectorate (once the application is submitted and accepted, expected from April 2027), or send it to your MP. To respond to the government's data centre policy consultation, which is open until 8 January 2027, use the <a href="#" data-goto="nps">Data centre response</a> tab.</p></div>
       <div class="awaitbox"><p><b>Draft only.</b> This letter writer is a work in progress. Read the whole letter before you send it, check every fact and reference against the original documents, and edit it as you see fit. Once sent, it is your own response in your own name. It is not legal or planning advice.</p></div>
       <h3 class="grp">1. Start with your postcode</h3>
       <form class="search" id="ltpcform">
@@ -532,18 +639,18 @@ SW1A 2EG</div></dd>
       <div class="btnrow"><button class="btn" id="ltgeo">Use my location instead</button></div>
       <p class="note">Your postcode is looked up with postcodes.io to find its location. Nothing you write in the letter leaves your browser.</p>
       <h3 class="grp">2. Where to send it</h3>
-      <p>Send it to the developer's consultation by <b>11.59pm on Thursday 26 November 2026</b>.</p>
+      <p>The developer's consultation closed at 11.59pm on Thursday 26 November 2026, so the developer no longer has to take new letters into account. Your letter can now go to:</p>
       <dl class="dl">
-        <dt>Post</dt><dd><span id="lt-addr">Freepost LONGMARSH GREEN ENERGY</span><br><small>No stamp or further address needed.</small> <button class="btn" data-copy="lt-addr" style="margin-top:4px">Copy address</button></dd>
-        <dt>Email</dt><dd><a href="mailto:info@longmarshgreenenergy.co.uk?subject=Longmarsh%20Green%20Energy%20(EN0110048)%3A%20consultation%20response" id="lt-email">info@longmarshgreenenergy.co.uk</a><br><small>Paste your letter into the email, with "Longmarsh Green Energy (EN0110048)" in the subject line.</small></dd>
-        <dt>Online</dt><dd><a href="https://longmarshgreenenergy.co.uk/feedback" target="_blank" rel="noopener">longmarshgreenenergy.co.uk/feedback</a></dd>
+        <dt>Planning Inspectorate</dt><dd>Once the application is accepted, register as an interested party and make your points. <a href="https://national-infrastructure-consenting.planninginspectorate.gov.uk/projects/EN0110048/get-updates/start" target="_blank" rel="noopener">Get email updates on EN0110048</a> so you know when.</dd>
+        <dt>Your MP</dt><dd><a href="https://www.writetothem.com/" target="_blank" rel="noopener">Find your MP and write to them</a> about how the scheme affects you.</dd>
       </dl>
+      <p class="note">The developer's consultation has closed, but you can still email it with questions at <span style="user-select:all">info@longmarshgreenenergy.co.uk</span>.</p>
       <h3 class="grp">3. Keep a copy</h3>
       <ul class="plain">
-        <li>Keep a copy of what you send. Once the application has been submitted to the Planning Inspectorate (expected April 2027) and accepted, you can register as an interested party and make your points again. That is the formal stage of the decision. See the Respond tab.</li>
-        <li>Points about farmland and how data centres are approved can also go to the government's consultation on the draft National Policy Statement for Data Centres (closes 11.59pm, 8 January 2027): <a href="https://www.gov.uk/government/consultations/draft-national-policy-statement-for-data-centres" target="_blank" rel="noopener">respond online</a> or email <a href="mailto:datacentrenps@dsit.gov.uk">datacentrenps@dsit.gov.uk</a>.</li>
+        <li>Keep a copy. Once the application has been submitted to the Planning Inspectorate (expected April 2027) and accepted, you can register as an interested party and make your points. That is the formal stage of the decision. See the Respond tab.</li>
+        <li>Points about farmland, flood risk and how data centres are approved should go to the government's consultation on the draft National Policy Statement for Data Centres, open until 11.59pm on 8 January 2027. The <a href="#" data-goto="nps">Data centre response</a> tab drafts your answers to its questions.</li>
       </ul>
-      <p class="src">Addresses and deadlines: consultation leaflet p21–22; GOV.UK consultation page (checked 29 Oct 2026).</p>
+      <p class="src">Addresses and deadlines: consultation leaflet p21–22; Planning Inspectorate project page; GOV.UK consultation page (checked 7 Dec 2026).</p>
     </section>
     <section data-panel="evidence" hidden>
       <h2>Add evidence <span class="await-chip">New</span></h2>
@@ -585,14 +692,14 @@ SW1A 2EG</div></dd>
       <h2>From the developer</h2>
       <div class="doclist">
         <a class="doc" href="https://longmarshgreenenergy.co.uk/wp-content/uploads/2026/09/longmarsh-green-community-consultation-leaflet.pdf" target="_blank" rel="noopener"><b>Community Consultation Leaflet</b><span>PDF · 8 MB</span><small>Overview, maps, design commitments, how to respond.</small></a>
-        <a class="doc" href="https://longmarshgreenenergy.co.uk/wp-content/uploads/2026/09/longmarsh-green-consultation-feedback-form.pdf" target="_blank" rel="noopener"><b>Consultation Feedback Form</b><span>PDF · 2.5 MB</span><small>The questions, for posting back by Freepost.</small></a>
+        <a class="doc" href="https://longmarshgreenenergy.co.uk/wp-content/uploads/2026/09/longmarsh-green-consultation-feedback-form.pdf" target="_blank" rel="noopener"><b>Consultation Feedback Form</b><span>PDF · 2.5 MB</span><small>The developer's questions. Its consultation closed on 26 November 2026.</small></a>
         <a class="doc" href="https://longmarshgreenenergy.co.uk/wp-content/uploads/2026/10/longmarsh-green-programme-document.pdf" target="_blank" rel="noopener"><b>Programme Document</b><span>PDF · 1 MB</span><small>Pre-application timetable, main issues and risks.</small></a>
         <a class="doc" href="https://longmarshgreenenergy.co.uk/documents" target="_blank" rel="noopener"><b>All documents on the project website</b><span>web</span><small>Check here for anything newly published.</small></a>
       </div>
       <h2>Planning Inspectorate (EN0110048)</h2>
       <div class="doclist">
         <a class="doc" href="https://national-infrastructure-consenting.planninginspectorate.gov.uk/projects/EN0110048" target="_blank" rel="noopener"><b>Project page</b><span>web</span><small>Stage, timetable and contacts.</small></a>
-        <a class="doc" href="https://national-infrastructure-consenting.planninginspectorate.gov.uk/projects/EN0110048/documents" target="_blank" rel="noopener"><b>Project documents library</b><span>web</span><small>The Scoping Opinion (expected November 2026) will be published here.</small></a>
+        <a class="doc" href="https://national-infrastructure-consenting.planninginspectorate.gov.uk/projects/EN0110048/documents" target="_blank" rel="noopener"><b>Project documents library</b><span>web</span><small>Includes the Planning Inspectorate's Scoping Opinion, published 3 December 2026.</small></a>
         <a class="doc" href="https://nsip-documents.planninginspectorate.gov.uk/published-documents/EN0110048-000007-Longmarsh%20Green%20Energy%20-%20Scoping%20Report%20for%20Submission.pdf" target="_blank" rel="noopener"><b>EIA Scoping Report – main text</b><span>PDF · 3 MB</span><small>Project description (ch. 4), heights, and how each topic will be assessed.</small></a>
         <a class="doc" href="https://nsip-documents.planninginspectorate.gov.uk/published-documents/EN0110048-000008-Appendix%20A%20-%20Figures_Part1.pdf" target="_blank" rel="noopener"><b>Scoping Report Appendix A – Figures Part 1</b><span>PDF · 51 MB</span><small>Site location, areas, layout plan (Fig. 1-3, used for this map), visibility (ZTV) maps.</small></a>
         <a class="doc" href="https://nsip-documents.planninginspectorate.gov.uk/published-documents/EN0110048-000004-Appendix%20A%20-%20Figures_Part2.pdf" target="_blank" rel="noopener"><b>Scoping Report Appendix A – Figures Part 2</b><span>PDF · 38 MB</span><small>Heritage, agricultural land, flood risk and study-area figures.</small></a>
@@ -622,8 +729,12 @@ SW1A 2EG</div></dd>
       </div>
       <h2>National data centre policy</h2>
       <div class="doclist">
-        <a class="doc" href="https://www.gov.uk/government/consultations/draft-national-policy-statement-for-data-centres" target="_blank" rel="noopener"><b>Draft NPS for Data Centres – consultation page</b><span>web</span><small>Closes 8 January 2027. How to respond.</small></a>
-        <a class="doc" href="https://gov.uk/government/publications/draft-national-policy-statement-for-data-centres" target="_blank" rel="noopener"><b>Draft National Policy Statement for Data Centres</b><span>web</span><small>The draft policy document (October 2026).</small></a>
+        <a class="doc" href="https://www.gov.uk/government/consultations/draft-national-policy-statement-for-data-centres" target="_blank" rel="noopener"><b>Draft NPS for Data Centres – consultation page</b><span>web</span><small>Closes 11.59pm, 8 January 2027. How to respond.</small></a>
+        <a class="doc" href="https://assets.publishing.service.gov.uk/media/6ae37e6183b993d8d93eb7d4/draft-national-policy-statement-for-data-centres.pdf" target="_blank" rel="noopener"><b>Draft National Policy Statement for Data Centres</b><span>PDF · 857 KB</span><small>The draft policy document (28 October 2026, 94 pages).</small></a>
+        <a class="doc" href="https://www.gov.uk/government/consultations/draft-national-policy-statement-for-data-centres/draft-national-policy-statement-for-data-centres-consultation-questions" target="_blank" rel="noopener"><b>Consultation questions</b><span>web</span><small>The 14 questions in the online survey.</small></a>
+        <a class="doc" href="https://assets.publishing.service.gov.uk/media/6ae0d62b7cf9b224890467ee/draft-national-policy-statement-for-data-centres-appraisal-of-sustainability-non-technical-summary.pdf" target="_blank" rel="noopener"><b>Appraisal of Sustainability – non-technical summary</b><span>PDF · 495 KB</span><small>Findings and recommendations in 27 pages.</small></a>
+        <a class="doc" href="https://assets.publishing.service.gov.uk/media/6ae0d511ee0b648ce3606277/draft-national-policy-statement-for-data-centres-appraisal-of-sustainability.pdf" target="_blank" rel="noopener"><b>Appraisal of Sustainability</b><span>PDF · 1.5 MB</span><small>The full appraisal (131 pages).</small></a>
+        <a class="doc" href="https://assets.publishing.service.gov.uk/media/6ae1cc73088f42d99bbe77d3/draft-national-policy-statement-for-data-centres-habitats-regulations-assessment.pdf" target="_blank" rel="noopener"><b>Habitats Regulations Assessment</b><span>PDF · 1 MB</span><small>Effects on protected wildlife sites (61 pages).</small></a>
       </div>
     </section>
     <section data-panel="local" hidden>
@@ -636,20 +747,22 @@ SW1A 2EG</div></dd>
       </div>
       <h2>Campaigns</h2>
       <div class="doclist">
+        <a class="doc" href="https://savefincham.org.uk/" target="_blank" rel="noopener"><b>Save Fincham</b><span>web</span><small>Local campaign site: what is planned, how to get involved, signs and banners.</small></a>
         <a class="doc" href="https://www.change.org/p/stop-longmarsh-energy-protect-rural-west-norfolk-from-4-700-acre-data-centre-project" target="_blank" rel="noopener"><b>Petition: Stop Longmarsh Energy</b><span>change.org</span><small>A residents' petition opposing the scheme. Signing a petition is separate from responding to the formal consultations (see Respond).</small></a>
       </div>
-      <p class="note">Links checked on 29 October 2026.</p>
+      <p class="note">Links checked on 7 December 2026.</p>
     </section>
 
     <section data-panel="disclaimer" hidden>
       <h2>Disclaimer</h2>
       <p><b>An independent, unofficial guide.</b> This viewer was made to help people find and understand public information about the proposed Longmarsh Green Energy scheme. It is not produced or endorsed by EPL Norfolk Limited, Evolution Power, the Planning Inspectorate, the government, or any council.</p>
-      <p><b>Based on newly published documents.</b> The information comes from documents published in October 2026, early in the consultation. It may contain errors or omissions, and the scheme and documents will change. Sources were last checked on 29 October 2026.</p>
+      <p><b>Based on newly published documents.</b> The information comes from documents published in October 2026, early in the consultation. It may contain errors or omissions, and the scheme and documents will change. Sources were last checked on 29 October 2026, and consultation dates and the data centre policy documents on 7 December 2026.</p>
       <ul class="plain">
         <li>Residents' evidence (Add evidence tab) is sent in by members of the public. It is checked for suitability before it appears, but it is not verified, and the views and photos are those of the people who sent them.</li>
         <li>Map shapes are traced from the developer's indicative plans and are approximate. Anything marked <b>awaiting information</b> is a presumption made for this viewer, not part of the proposals.</li>
         <li>The flood, farmland, heritage and wildlife layers are official Environment Agency, Defra, Historic England and Natural England data (some simplified for display), shown for context. Flood zones ignore flood defences, and the farmland grades are Defra's predictive map, loaded live from Defra. Use the official services for any specific site.</li>
         <li>Distances are approximate straight-line measurements. Do not rely on them for property, legal or financial decisions.</li>
+        <li>The data centre response writer summarises the draft National Policy Statement for Data Centres and drafts answers to its consultation questions. Its summaries are not a substitute for the documents: check every point and paragraph number before you send anything in your own name. Nothing you type into it is stored or sent anywhere by this site.</li>
         <li>The letter writer is a work in progress. It produces a draft only: check every point against the original documents and edit it as you see fit before sending it in your own name. What you send is your own response. Nothing you type into it is stored or sent anywhere by this site.</li>
         <li>The Objections and Respond tabs summarise published documents and policy to help people take part. They are not legal, planning or other professional advice, and they do not represent the views of any organisation.</li>
       </ul>
@@ -690,7 +803,9 @@ SW1A 2EG</div></dd>
       <p class="src">§4.2.1, §4.4.50</p>
       <h2>Timeline</h2>
       <div class="tl">
-        <b>15 Oct–26 Nov 2026</b><span>Community consultation</span>
+        <b>15 Oct–26 Nov 2026</b><span>Developer's community consultation (closed)</span>
+        <b>28 Oct 2026–8 Jan 2027</b><span>Government consultation on the draft data centre policy (open)</span>
+        <b>3 Dec 2026</b><span>Planning Inspectorate Scoping Opinion published</span>
         <b>Apr 2027</b><span>DCO application to the Planning Inspectorate</span>
         <b>Sep 2027–Mar 2028</b><span>Examination (about 6 months)</span>
         <b>Jul–Sep 2028</b><span>Secretary of State decision</span>
@@ -703,13 +818,50 @@ SW1A 2EG</div></dd>
       <p>The Eastern Site and all Western solar are removed. The data centre, Western substation and batteries, Walpole substation and the Western overhead line are treated as permanent.</p>
       <p class="src">§4.5.1–4.5.4</p>
       <h2>Have your say</h2>
-      <p>The scheme consultation closes 26 November 2026, and the national data centre policy consultation closes 8 January 2027. Addresses and links are in the <b>Respond</b> tab.</p>
+      <p>The developer's consultation closed on 26 November 2026. The government's consultation on the draft data centre policy is open until 11.59pm on 8 January 2027: see the <b><a href="#" data-goto="nps">Data centre response</a></b> tab. The next chance to comment on the scheme itself is with the Planning Inspectorate, once the application is accepted (expected from April 2027).</p>
       <h2>About this map</h2>
       <p class="note">This is an independent visualisation, not produced by the applicant. The published shapes were extracted from the vector layers of Scoping Report Appendix A, Figure 1-3 (Layout Plan, rev 01, 13/10/2026). They were placed on the map using the Ordnance Survey 1 km grid printed on the figures. Two figures placed separately agree to within 2.5 m, and the shapes follow field edges and the existing Walpole substation on aerial imagery. The applicant calls the boundary indicative.</p>
     </section>
   </div>
 </aside>
 <div class="toast" id="toast" hidden></div>
+<div id="npsDlg" class="dlg" hidden role="dialog" aria-modal="true" aria-labelledby="nps-h">
+  <div class="dlg-card">
+    <button class="dlg-x" id="nps-close" aria-label="Close">×</button>
+    <h2 id="nps-h">Your response to the data centre consultation <span class="await-chip">Draft</span></h2>
+    <div class="awaitbox"><p><b>This builds a draft only.</b> Read every answer before you send it, check each point and paragraph number against the draft NPS, and change or delete anything you don't agree with. Once sent, it is your own response in your own name. It is not legal or planning advice.</p></div>
+    <p class="note"><b>Make it yours.</b> The government says responses may be analysed and summarised with AI tools, and near-identical responses can be grouped together. A few points in your own words, with what you have seen locally, carry more weight than a long list. Tick only what you agree with.</p>
+    <p class="lt-where" id="nps-where"></p>
+    <h3>1. About you</h3>
+    <div class="lt-grid">
+      <label class="lt-opt"><input type="radio" name="npswho" value="ind" checked><span>Responding as an individual</span></label>
+      <label class="lt-opt"><input type="radio" name="npswho" value="org"><span>Responding for an organisation<small>For example a parish council or residents' group</small></span></label>
+    </div>
+    <div id="nps-orgbox" hidden>
+      <div class="lt-row"><label class="lt-lab">Organisation name<input type="text" id="nps-org"></label><label class="lt-lab">Type of organisation<select id="nps-orgtype"><option>Community organisation</option><option>Local authority</option><option>Environmental organisation</option><option>Landowner</option><option>Other</option></select></label></div>
+    </div>
+    <label class="lt-lab" for="nps-loc">Where you are based (Question 4)</label>
+    <input type="text" id="nps-loc" placeholder="e.g. Fincham, west Norfolk">
+    <div class="lt-row"><label class="lt-lab">Name (for an email or letter; optional)<input type="text" id="nps-name" autocomplete="name"></label><label class="lt-lab">Postcode<input type="text" id="nps-pc" autocomplete="postal-code"></label></div>
+    <label class="lt-opt" style="margin-top:10px"><input type="checkbox" id="nps-conf"><span>Ask for my response to be treated as confidential<small>The government says it can't guarantee confidentiality in all cases.</small></span></label>
+    <h3>2. In your own words <span class="await-chip">important</span></h3>
+    <label class="lt-lab" for="nps-mine">How the Longmarsh data centre would affect you, your home and the area you know</label>
+    <textarea id="nps-mine" rows="4" placeholder="e.g. We have farmed / lived / walked here for ... years. From ... we would see ... At night it is ..."></textarea>
+    <p class="note">This goes into your answer to Question 14, with a sentence about Longmarsh, so the government hears from someone who would live with the policy.</p>
+    <h3>3. Question by question</h3>
+    <p class="note">Each question shows the points you can make. Points that fit most people near Longmarsh are pre-ticked. Untick anything you don't agree with, choose your answer, and add your own sentences where you can.</p>
+    <div id="nps-qs"></div>
+    <div class="btnrow" style="margin-top:14px"><button class="btn primary" id="nps-make">Draft my answers</button></div>
+    <div id="nps-step2" hidden>
+      <h3>4. Check, edit and send</h3>
+      <p class="note"><span class="await-chip">Draft</span> Each box below is one answer and you can edit it. For the <b>online survey</b>, copy each answer into the matching question. For <b>email or post</b>, use <i>Copy as one response</i> or <i>Print</i>, which put all your edited answers together.</p>
+      <div class="btnrow"><a class="btn primary" href="https://www.smartsurvey.co.uk/t/NPSConsultation2026/" target="_blank" rel="noopener">Open the online survey</a><button class="btn" id="nps-copyall">Copy as one response</button><button class="btn" id="nps-print">Print or save as PDF</button><a class="btn" id="nps-mail" href="mailto:datacentrenps@dsit.gov.uk?subject=Draft%20NPS%20for%20Data%20Centres%20%E2%80%94%20Longmarsh%20Green%20Energy%20(EN0110048)">Start an email</a></div>
+      <div id="nps-out"></div>
+      <div class="btnrow" style="margin-top:10px"><button class="btn" id="nps-again">Redraft from my choices</button></div>
+      <p class="note"><b>Sending it:</b> by <b>11.59pm on Friday 8 January 2027</b>. Online at the survey (preferred); by email to <b>datacentrenps@dsit.gov.uk</b> (paste the whole response, with "Draft NPS for Data Centres — Longmarsh Green Energy (EN0110048)" as the subject); or by post to Data Centre Growth Policy Team, Department for Business, Innovation, Science and Trade, 2nd Floor, 22 Whitehall, London SW1A 2EG. Keep a copy.</p>
+    </div>
+  </div>
+</div>
 <div id="letterDlg" class="dlg" hidden role="dialog" aria-modal="true" aria-labelledby="lt-h">
   <div class="dlg-card">
     <button class="dlg-x" id="lt-close" aria-label="Close">×</button>
@@ -736,7 +888,7 @@ SW1A 2EG</div></dd>
       <p class="note"><span class="await-chip">Draft</span> Read it through, check it and edit it as you see fit before you print or send it.</p>
       <textarea id="lt-out" rows="22" spellcheck="true"></textarea>
       <div class="btnrow"><button class="btn primary" id="lt-print">Print or save as PDF</button><button class="btn" id="lt-copy">Copy text</button><button class="btn" id="lt-again">Redraft</button></div>
-      <p class="note"><b>Sending it:</b> sign it and post it to <b>Freepost LONGMARSH GREEN ENERGY</b> (no stamp needed) by <b>11.59pm on 26 November 2026</b>, or paste it into an email to <b>info@longmarshgreenenergy.co.uk</b>. Keep a copy: you can use it again when you register with the Planning Inspectorate after the application is accepted. Points about farmland and how data centres are approved can also go to the government's data centre policy consultation (closes 8 January 2027), see the Respond tab.</p>
+      <p class="note"><b>Using it:</b> the developer's consultation closed on 26 November 2026. Keep this letter for when you register with the Planning Inspectorate after the application is accepted (expected from April 2027), and change the address and opening when you do. You can also send it to your MP through <a href="https://www.writetothem.com/" target="_blank" rel="noopener">WriteToThem</a>. Points about farmland, flood risk and how data centres are approved should go to the government's data centre policy consultation, open until 8 January 2027: see the <a href="#" data-goto="nps">Data centre response</a> tab.</p>
     </div>
   </div>
 </div>
@@ -1178,7 +1330,7 @@ function bldPopup(lngLat,p){
 }
 document.addEventListener('click',e=>{
   if(e.target.id==='lowFit'){map.fitBounds([[-0.17,52.50],[0.57,52.95]],{padding:30,pitch:0});if(window.innerWidth<760&&typeof closePanel==='function')closePanel()}
-  {const g=e.target.closest('[data-goto]');if(g){e.preventDefault();showTab(g.dataset.goto)}}
+  {const g=e.target.closest('[data-goto]');if(g){e.preventDefault();document.querySelectorAll('.dlg').forEach(d=>d.hidden=true);document.body.classList.remove('dlg-open');showTab(g.dataset.goto)}}
   if(e.target.id==='lbdList'){
     ldata('lbd',OV.lbd.url).then(d=>{const fs=(d.features||[]).filter(f=>!f.properties.outline);
     fs.sort((a,b)=>a.properties.c-b.properties.c);
@@ -1297,13 +1449,13 @@ let R=Math.random;const v=a=>a[Math.floor(R()*a.length)];
 const near=c=>c.vill&&c.vill.d<2500?(c.vill.d<1300?'in ':'near ')+c.vill.name:'';
 const GROUNDS=[
  {id:'farmland',title:'Loss of best and most versatile farmland',pre:c=>true,
-  /* Predictive ALC (Defra 2026; Scoping Report §14.4, ref 214), viewer measurement; permanence: Scoping Report §4.5.4; EN-3 s2.10; draft DC NPS paras 362, 379; LP24 per Scoping Report §5.6.4 */
+  /* Predictive ALC (Defra 2026; Scoping Report §14.4, ref 214), viewer measurement; permanence: Scoping Report §4.5.4; EN-3 s2.10; draft DC NPS paras 359, 376; LP24 per Scoping Report §5.6.4 */
   text:c=>[
    v(['The scheme would take some of the best farmland in England out of food production.','This land is among the most productive farmland in the country, and the scheme would take it out of food production.','A large part of the site is high-quality farmland that should stay in food production.']),
    v(["On Defra's Predictive Agricultural Land Classification map, which the developer's Scoping Report itself uses, about 87% of the land inside the site boundary is predicted to be best and most versatile (Grades 1, 2 and 3a), including all of the proposed data centre zone.","Defra's Predictive Agricultural Land Classification map, the map the Scoping Report relies on, shows about 87% of the land within the site boundary as predicted best and most versatile land (Grades 1, 2 and 3a), and all of the data centre zone falls in those grades."]),
    v(['The data centre, the Western substation and batteries, the Walpole substation works and the Western overhead line are proposed as permanent, so that land would not return to farming.','Because the data centre, the Western substation and batteries, the Walpole substation works and the Western overhead line are proposed as permanent, that land would be lost to farming for good.','Several elements are proposed as permanent, namely the data centre, the Western substation and batteries, the Walpole substation works and the Western overhead line, so that land would never return to farming.']),
    v(['National Policy Statement EN-3 says solar schemes should use previously developed land where possible and, where agricultural land is needed, prefer poorer-quality land and avoid best and most versatile land where possible.','Under National Policy Statement EN-3, solar developers should use previously developed land where they can, and where farmland is needed, poorer-quality land should be preferred and best and most versatile land avoided where possible.','National Policy Statement EN-3 asks solar developers to use previously developed land where possible, and where farmland is used, to prefer poorer-quality land and avoid best and most versatile land where they can.']),
-   v(['The draft data centre policy says poorer land (Grades 3b, 4 and 5) should be used where possible and that higher-quality land should be avoided (paras 362 and 379), and the borough Local Plan (Policy LP24) seeks to protect best and most versatile land.','The draft National Policy Statement for data centres also asks for poorer land (Grades 3b, 4 and 5) to be used where possible and higher-quality land to be avoided (paras 362 and 379), and Local Plan Policy LP24 seeks to protect best and most versatile land.','Paragraphs 362 and 379 of the draft data centre policy point the same way, towards poorer land (Grades 3b, 4 and 5) and away from higher-quality land, and the borough Local Plan (Policy LP24) seeks to protect best and most versatile land.']),
+   v(['The draft data centre policy says poorer land (Grades 3b, 4 and 5) should be used where possible and that higher-quality land should be avoided (paras 359 and 376), and the borough Local Plan (Policy LP24) seeks to protect best and most versatile land.','The draft National Policy Statement for data centres also asks for poorer land (Grades 3b, 4 and 5) to be used where possible and higher-quality land to be avoided (paras 359 and 376), and Local Plan Policy LP24 seeks to protect best and most versatile land.','Paragraphs 359 and 376 of the draft data centre policy point the same way, towards poorer land (Grades 3b, 4 and 5) and away from higher-quality land, and the borough Local Plan (Policy LP24) seeks to protect best and most versatile land.']),
    v(['I ask the developer to publish its field soil surveys, the area of each grade that would be lost permanently and temporarily, and the poorer-quality alternatives it considered.','Before applying, the developer should publish its detailed soil surveys, show how much of each grade would be lost permanently and temporarily, and set out what poorer-quality land it considered.','Please publish the field soil survey results, the area of each grade affected (permanently and temporarily), and evidence that lower-grade land was properly considered.'])].join(' ')},
  {id:'datacentre',title:'A data centre decided as part of an energy project',pre:c=>true,
   /* s35 Planning Act 2008; draft DC NPS paras 24-25, 39; consultation close 8 Jan 2027 (GOV.UK); Scoping Report §4.4.35-4.4.45 (10 buildings, 25 m, 70 ha, phased) */
@@ -1329,11 +1481,11 @@ const GROUNDS=[
    v(['Harm to the setting of these assets matters even where nothing is built on them, and National Policy Statement EN-1 (section 5.9) gives great weight to their conservation, the more so the more important the asset.','Their setting is part of their significance: National Policy Statement EN-1 (section 5.9) requires great weight to be given to conserving them, and the more important the asset, the greater that weight.','Under section 5.9 of National Policy Statement EN-1, great weight must be given to conserving designated heritage assets, including their setting, with more weight the more important the asset.']),
    v(['I ask for a full assessment of effects on setting, with views from and towards each church, hall and conservation area, before the layout is fixed.','I ask for the layout to be designed around these assets, with views to and from them assessed, rather than relying on screening afterwards.'])].filter(Boolean).join(' ')}},
  {id:'flood',title:'Flood risk',pre:c=>c.west||!!c.fz,
-  /* EA Flood Map for Planning (22 Oct 2026), viewer measurement; tidal: Scoping Report §13.4.52; EN-1 s5.8; draft DC NPS para 312 */
+  /* EA Flood Map for Planning (22 Oct 2026), viewer measurement; tidal: Scoping Report §13.4.52; EN-1 s5.8; draft DC NPS para 309 */
   text:c=>[
    c.fz?v([`My home is in Flood Zone ${c.fz.slice(2)} on the Environment Agency's Flood Map for Planning.`,`The Environment Agency's Flood Map for Planning puts my home in Flood Zone ${c.fz.slice(2)}.`]):'',
    v(['About 42% of the land inside the site boundary is in Flood Zone 3, including almost all of the proposed data centre zone.','Almost all of the proposed data centre zone, and about 42% of the land within the site boundary, is in Flood Zone 3.']),
-   v(['National Policy Statement EN-1 (section 5.8) requires development to be steered to the areas at lowest risk through the Sequential Test, and the draft data centre policy (para 312) says the Secretary of State must be satisfied that the Sequential and Exception Tests have been applied where required.','Under National Policy Statement EN-1 (section 5.8), development should be directed to the lowest-risk areas through the Sequential Test, and paragraph 312 of the draft data centre policy requires the Secretary of State to be satisfied that the Sequential and Exception Tests have been applied where required.']),
+   v(['National Policy Statement EN-1 (section 5.8) requires development to be steered to the areas at lowest risk through the Sequential Test, and the draft data centre policy (para 309) says the Secretary of State must be satisfied that the Sequential and Exception Tests have been applied where required.','Under National Policy Statement EN-1 (section 5.8), development should be directed to the lowest-risk areas through the Sequential Test, and paragraph 309 of the draft data centre policy requires the Secretary of State to be satisfied that the Sequential and Exception Tests have been applied where required.']),
    v(['I do not accept that a permanent hyperscale data centre in the tidal flood zone can pass that test.','Putting permanent, critical infrastructure in the tidal flood zone is exactly what the Sequential Test is meant to prevent.']),
    v(['I also ask for the effect of panels, tracks and hardstanding on surface water run-off, drains and dykes to be fully modelled, so flooding is not made worse for neighbouring land and homes.','Please also model how panels, tracks and hard surfaces would change surface water run-off into the drains and dykes, so that neighbouring land and homes are not put at greater risk.'])].filter(Boolean).join(' ')},
  {id:'wildlife',title:'Protected wildlife sites',pre:c=>c.west||c.sss.some(s=>s.me<3000)||c.nat.some(n=>['spa','sac'].includes(n.kind)&&n.me<5000),
@@ -1405,9 +1557,9 @@ function letterText(c,o){
   const intro=v(['I object for the following reasons.','My reasons are set out below.','My objections are as follows.']);
   const body=chosen.map((g,i)=>`${i+1}. ${g.title}\n${g.text(c)}`).join('\n\n');
   const close=v([
-    'Please keep a record of this response and tell me how each point has been considered and addressed, as the Government\'s guidance on pre-application engagement expects, and keep me informed. I intend to register as an interested party with the Planning Inspectorate once the application is accepted.',
-    'Please take these points into account in your design, keep this letter on your engagement record, and explain how each point has been dealt with. I will also be registering as an interested party with the Planning Inspectorate when the application is accepted.',
-    'I ask that this letter is kept on your record of engagement, with an explanation of how each point has been considered and addressed, and that I am kept informed. I plan to register as an interested party once the Planning Inspectorate accepts the application.']);
+    'I ask that each of these points is fully considered before any decision is made on Longmarsh Green Energy. I intend to register as an interested party with the Planning Inspectorate once the application is accepted, and I would be grateful to be kept informed.',
+    'Please take these points into account. I will be registering as an interested party with the Planning Inspectorate when the application is accepted, and I ask that the issues above are examined in full.',
+    'I ask that these objections are taken into account in the examination and decision. I plan to register as an interested party once the Planning Inspectorate accepts the application.']);
   return {today,text:
 `${o.name.trim()||'[Your full name]'}
 [Your address]
@@ -1416,7 +1568,7 @@ ${o.postcode||'[Postcode]'}
 
 ${today}
 
-Freepost LONGMARSH GREEN ENERGY
+[Recipient: the Planning Inspectorate once you have registered, or your MP]
 
 Dear Sir or Madam,
 
@@ -1512,6 +1664,214 @@ $('#ltpcform').addEventListener('submit',async e=>{e.preventDefault();const pc=$
     const {longitude:lon,latitude:lat,postcode}=j.result;startLetterAt(lon,lat,postcode,postcode)}catch(_){toast('That postcode was not found. Check it and try again.')}});
 $('#ltgeo').onclick=()=>{if(!navigator.geolocation){toast('Location is not available in this browser.');return}
   navigator.geolocation.getCurrentPosition(p=>startLetterAt(p.coords.longitude,p.coords.latitude,'Your location',''),()=>toast('Location permission was refused. Enter a postcode instead.'),{enableHighAccuracy:true,timeout:10000})};
+
+/* ---------- Data centre policy (draft NPS) response writer ----------
+   Questions: GOV.UK "Draft National Policy Statement for Data Centres: consultation questions" (updated 3 Nov 2026).
+   Paragraph numbers: draft NPS for Data Centres (28 Oct 2026), checked against the PDF on 7 Dec 2026.
+   AoS = Appraisal of Sustainability non-technical summary; HRA = Habitats Regulations Assessment (both Oct 2026).
+   Longmarsh figures: Scoping Report and this viewer's measurements, as used in the Objections tab. */
+let NPSCTX=null;
+const npsFZ=c=>c&&c.fz?` My own home is in Flood Zone ${c.fz.slice(2)}.`:'';
+const NPSQ=[
+ {n:5,q:'What is your area of interest within the National Policy Statement (NPS)?',kind:'areas',
+  areas:[['site','Where data centres are located, and how sites are chosen',1],['farm','Loss of best and most versatile farmland',1],['flood','Flood risk',1],['community','Effects on local communities: noise, light, landscape and traffic',1],['combined','Data centres applied for together with energy schemes',1],['presume','The presumption of consent',1],['water','Water and energy use',0],['nature','Protected wildlife sites and heritage',0]]},
+ {n:6,q:'Do you agree that the NPS provides a clear and appropriate framework for assessing applications for nationally significant data centres? If you don’t agree, please explain why.',
+  st:['Disagree','Agree','Partly agree','No view'],pts:[
+  {id:'sites',on:1,t:'No test of where data centres should go',
+   x:c=>[v(['The draft sets out a national need and then a presumption of consent (paras 81–84), but the only alternatives it considers are national ones: upgrading existing sites, using capacity overseas, or doing nothing (para 87).','The alternatives the draft considers are national, not local: upgrading existing data centres, relying on overseas capacity or doing nothing (para 87). From there it moves to a presumption of consent (paras 81–84).']),
+    'As I read it, there is no requirement for an applicant to show why a particular site was chosen, no preference for previously developed or industrial land, and no sequential test for choosing sites.',
+    v(['The NPS should require applicants to show the alternative sites they assessed, and should direct data centres to previously developed and industrial land and existing grid locations before open countryside and farmland.','I ask for a clear site-selection test: applicants should set out the alternative sites they assessed, with previously developed land, industrial land and existing grid locations preferred over open countryside and farmland.'])].join(' ')},
+  {id:'combined',on:1,t:'Data centres bundled with energy schemes',
+   x:c=>['Paragraph 33 allows a data centre to be applied for together with "accompanying energy generation", with the energy NPSs also applying.',
+    v(['That is what is proposed at Longmarsh Green Energy (Planning Inspectorate ref. EN0110048) in west Norfolk: a data centre campus of about 1 GW alongside around 1,400 ha of solar panels, battery storage and new overhead lines.','Longmarsh Green Energy (EN0110048) in west Norfolk is an example: a data centre campus of about 1 GW planned together with around 1,400 ha of solar panels, battery storage and overhead lines.']),
+    'The draft gives no guidance on how the two sets of policy are to be weighed together, or how the combined effects of the data centre and its energy scheme are to be judged.',
+    v(['The data centre should have to be justified on its own merits, not carried by the case for the energy scheme.','I ask for explicit policy on combined applications, so that the data centre is justified in its own right and not carried by the energy case.'])].join(' ')},
+  {id:'timing',on:1,t:'Decisions made before the policy is final',
+   x:c=>['The Longmarsh developer has asked for a direction under section 35 of the Planning Act 2008 while this NPS is still a draft, and Parliament\'s scrutiny runs until 17 February 2027 (para 39).',
+    v(['No direction or decision on a data centre should rely on the draft, and schemes already at pre-application stage should be judged against the final policy, including any changes made after this consultation.','I ask that no direction or decision relies on the draft, and that schemes already being prepared are judged against the final NPS, including changes made as a result of this consultation.'])].join(' ')}]},
+ {n:7,q:'Do you agree that the NPS succeeds in its intention to promote responsible water and energy use, support British jobs and contribute positively to local communities? Please explain your answer.',
+  st:['Disagree','Agree','Partly agree','No view'],pts:[
+  {id:'benefit',on:1,t:'Community benefit is encouraged, not required',
+   x:c=>['Investing in local communities is one of the Data Centre Covenant\'s five tests, but data centres are only encouraged to meet them (para 59), and an employment and skills plan is something the Secretary of State "may" require (para 399).',
+    v(['For a community asked to host a campus of this size, the benefits should be binding: a local benefit plan and local employment and skills commitments, secured in the development consent order.','Communities hosting large data centres need commitments they can rely on, so a local benefit plan and an employment and skills plan should be required and secured in the order, not left as encouragement.'])].join(' ')},
+  {id:'water7',on:1,t:'Water use in a dry part of England',
+   x:c=>['Paragraph 417 accepts that data centres often use large amounts of water, and paragraph 419 asks applicants to disclose their annual and peak-day use, but paragraph 421 lets an applicant choose not to use water-saving technology if it gives reasons.',
+    v(['East Anglia is one of the driest parts of England. Disclosure on its own does not make water use responsible: where water is scarce, closed-loop or waterless cooling should be expected, with binding limits.','In a dry region such as East Anglia, disclosure is not enough: waterless or closed-loop cooling should be the expectation where water is scarce, with limits secured in the order.'])].join(' ')},
+  {id:'jobs',on:0,t:'Jobs claims should be evidenced',
+   x:c=>['Paragraph 397 says socio-economic impacts without supporting evidence will not be considered.',
+    v(['The same standard should apply to an applicant\'s jobs claims: the number of permanent local jobs once the data centre is running should be evidenced phase by phase and secured, not just headline construction figures.','Jobs claims should meet that standard too, with permanent local jobs during operation evidenced for each phase and secured in the order.'])].join(' ')}]},
+ {n:8,q:'Do you agree with the 3 exceptions to the presumption of consent in the NPS? If you don’t agree, please explain why.',
+  st:['Partly agree','Disagree','Agree','No view'],pre:{'Partly agree':'I agree with the three exceptions as far as they go, but they are too narrow.','Disagree':'I do not agree that the three exceptions are sufficient.'},pts:[
+  {id:'bmv',on:1,t:'Add best and most versatile farmland',
+   x:c=>['Paragraph 359 asks applicants to use poorer-quality land (Grades 3b, 4 and 5) where possible, but where they use the best and most versatile land they need only "seek to minimise impacts".',
+    'The Appraisal of Sustainability rates the effect on soils as minor negative and recommends that "should" becomes "shall" (non-technical summary, p17).',
+    v(['At Longmarsh, about 87% of the land inside the site boundary, including all of the proposed data centre zone, is predicted to be Grades 1, 2 or 3a on Defra\'s Predictive Agricultural Land Classification map.','On Defra\'s Predictive Agricultural Land Classification map, about 87% of the land within the Longmarsh site boundary, and all of its data centre zone, is predicted to be Grade 1, 2 or 3a.']),
+    v(['The presumption of consent should not apply on best and most versatile land unless the applicant shows there is no suitable lower-grade or previously developed alternative.','I ask for a fourth exception: the presumption should not apply on best and most versatile land unless no suitable lower-grade or previously developed site is available.'])].join(' ')},
+  {id:'flood8',on:1,t:'Add Flood Zone 3',
+   x:c=>['The flood exception applies only where residual risk is "unacceptable", judged after mitigation. Paragraph 309 asks the Secretary of State to be satisfied that the Sequential and Exception Tests have been applied where required, but paragraph 308 applies the sequential approach to the layout within a site, not to the choice of site.',
+    v(['At Longmarsh, almost all of the data centre zone is in Flood Zone 3 (tidal).','Almost all of the Longmarsh data centre zone lies in Flood Zone 3, the tidal flood zone.'])+npsFZ(c),
+    v(['Permanent, critical infrastructure in Flood Zone 3 should be an exception in its own right unless the Sequential Test shows that no lower-risk site is available.','The presumption should not apply to a data centre in Flood Zone 3 unless the Sequential Test shows there is no reasonably available site at lower risk.'])].join(' ')},
+  {id:'heritage8',on:0,t:'Add heritage settings and SSSIs',
+   x:c=>['Designated heritage assets and their settings, conservation areas and Sites of Special Scientific Interest are not among the exceptions.',
+    'At Longmarsh, the site boundary takes in Islington Heronry SSSI, with a minimum buffer of 100 m to above-ground infrastructure, and Fincham Conservation Area abuts it.',
+    'Where a data centre would harm these, the presumption of consent should not apply.'].join(' ')},
+  {id:'hra8',on:1,t:'Adopt the HRA\'s recommendation',
+   x:c=>['The Habitats Regulations Assessment recommended that data centre proposals should not be permitted where adverse effects on the integrity of a European or Ramsar site cannot be objectively excluded (HRA, p21). The department did not accept this (HRA, p26).',
+    v(['I ask that it is adopted. Longmarsh is about 2.1 km from the Breckland Special Protection Area and about 7 km from The Wash.','It should be adopted. Longmarsh lies about 2.1 km from the Breckland Special Protection Area and about 7 km from The Wash.'])].join(' ')}]},
+ {n:9,q:'Do you agree that rated IT load is the right unit of measure for the indicative threshold from which data centres can be considered for the Nationally Significant Infrastructure Project (NSIP) consenting process? If you don’t agree, please provide an alternative unit of measure and explain why this is preferred.',
+  st:['No view','Disagree','Agree','Partly agree'],pts:[
+  {id:'scale',on:0,t:'IT load measures size, not impact',
+   x:c=>['Rated IT load measures how big a data centre is, not where it is or what it affects.',
+    v(['A threshold based on IT load alone brings the largest campuses, which tend to need the most land, into a regime with a presumption of consent wherever they are.','On its own it means the biggest campuses, usually the ones needing the most land, enter a process with a presumption of consent regardless of location.']),
+    'Land take, greenfield or farmland location and flood zone should also count when deciding whether a data centre should be directed into the NSIP process.'].join(' ')}]},
+ {n:10,q:'Do you agree that 100 megawatt (MW) of rated IT load is an appropriate threshold? If you don’t agree, please provide an alternative threshold and explain why this is preferred.',
+  st:['No view','Disagree','Agree','Partly agree'],pts:[
+  {id:'thresh',on:0,t:'Size should not be enough on its own',
+   x:c=>['Whatever the threshold, meeting it should not be enough on its own for a direction.',
+    'Paragraphs 24 to 26 say smaller schemes need exceptional reasons; schemes above the threshold on greenfield land, best and most versatile land or in Flood Zone 3 should also need a stronger justification.'].join(' ')}]},
+ {n:11,q:'Do you agree that the expectations in the NPS related to energy and water usage are appropriate and proportionate? If you don’t agree, please explain why.',
+  st:['Disagree','Agree','Partly agree','No view'],pts:[
+  {id:'publish',on:1,t:'The figures come too late for communities',
+   x:c=>['Paragraph 120 allows the cooling method and energy generation to stay undecided and be assessed as a worst case. The cooling choice drives water use, noise and energy demand.',
+    v(['The water figures in paragraph 419, the PUE of 1.3 or better required by paragraph 140 and the cooling method should be published at pre-application consultation, so local people can comment on real figures rather than a worst-case envelope.','Communities should see the water figures (para 419), the expected PUE (para 140) and the cooling method at pre-application consultation, not only once the application is submitted.'])].join(' ')},
+  {id:'binding',on:1,t:'Make the expectations binding',
+   x:c=>['Paragraph 421 lets an applicant not use water-saving technology if it gives reasons.',
+    v(['Where water is scarce, that should be a firm requirement, with water and energy limits secured as requirements of the order and reported every year.','In areas where water is scarce this should be a requirement, not a choice, and water and energy limits should be secured in the order and reported annually.'])].join(' ')}]},
+ {n:12,q:'Are there any material planning, environmental, infrastructure, or community impacts that you believe are not sufficiently addressed by the assessment criteria in the NPS? Please provide details.',
+  st:['Yes','No','No view'],pts:[
+  {id:'noise',on:1,t:'Night-time noise in quiet rural areas',
+   x:c=>['Paragraph 380 notes that large sites can have twenty or more diesel back-up generators, which can be very loud, and that cooling and grid draw cause a hum, yet paragraph 388 gives the benefits of data centres overall priority over noise.',
+    (c&&c.d.dc<6000?`My home is ${km(c.d.dc)} from the proposed Longmarsh data centre zone. `:'')+v(['In a quiet rural area, a continuous hum through the night is a major change.','Where night-time background noise is very low, as in rural Norfolk, a constant hum is a significant change.']),
+    v(['The NPS should set night-time noise limits at the nearest homes, based on existing background levels, and restrict generator testing to daytime.','I ask for night-time noise limits at the nearest homes, set against existing background levels, and for generator testing to be limited to the daytime.'])].join(' ')},
+  {id:'light',on:1,t:'Light pollution and dark skies',
+   x:c=>['Artificial light is covered only in general terms, together with dust, smoke and steam (paras 326–331), and dark skies are not mentioned.',
+    v(['Rural areas with dark skies should be recognised, and lighting should be required to stay off neighbouring land and the night sky.','The NPS should recognise dark rural skies and require lighting designs that keep light off neighbouring land and out of the night sky.'])].join(' ')},
+  {id:'permanence',on:1,t:'Permanent loss of farmland',
+   x:c=>['Paragraph 171 expects a data centre to operate for 15 to 20 years, with a longer life to be considered as a precaution.',
+    'At Longmarsh the data centre is treated as permanent, so the farmland under it would not return to food production.',
+    v(['The NPS should require a decommissioning and land restoration plan, or require the loss of farmland to be treated as permanent in the assessment.','Either a decommissioning and restoration plan should be required, or the loss of farmland should be assessed as permanent.'])].join(' ')},
+  {id:'landscape',on:1,t:'Scale in flat, open landscapes',
+   x:c=>['Paragraph 335 accepts that large data centres can have significant visual impacts.',
+    v(['The proposed Longmarsh campus has up to ten buildings up to 25 m high, on up to 70 ha of flat, open countryside where screening is slow and limited.','At Longmarsh, up to ten buildings up to 25 m tall are proposed on as much as 70 ha of flat, open land where planting would take years to screen them.']),
+    'Siting in open countryside should have to be justified, with photomontages from nearby villages and public paths published at pre-application stage.'].join(' ')},
+  {id:'traffic',on:0,t:'Construction traffic on rural lanes',
+   x:c=>['Paragraph 410 says the Secretary of State "may" set controls on HGV numbers and routes.',
+    'The Longmarsh data centre would be built in phases over about ten years.',
+    'Where construction traffic would use rural lanes and pass through villages, HGV routes and limits should be required, not optional.'].join(' ')},
+  {id:'cumulative',on:1,t:'Cumulative effects with energy projects',
+   x:c=>['Paragraph 121 covers clusters of data centres, but not the combined effect of a data centre with the energy scheme that supplies it and with other large projects nearby.',
+    v(['In west Norfolk, Longmarsh would sit alongside other national solar projects such as The Droves and High Grove.','Longmarsh would add to other national solar projects in west Norfolk, including The Droves and High Grove.']),
+    'The combined loss of farmland, landscape change and construction traffic should be assessed for the whole area.'].join(' ')}]},
+ {n:13,q:'Do you have any comments on the Appraisal of Sustainability (AoS) or the Habitats Regulation Assessment (HRA)? Please specify the relevant pages.',
+  st:null,pts:[
+  {id:'aos',on:1,t:'The Appraisal of Sustainability',
+   x:c=>['The AoS finds minor negative effects on landscape, water, air quality, soils and land use, and communities and health (non-technical summary, p8).',
+    'Its recommendation that the wording on best and most versatile land is strengthened from "should" to "shall" (p17) should be adopted in full.',
+    'The alternatives it appraises are policy approaches and thresholds, not locations (pp9–11), so the effect of the policy on where data centres are built, including on farmland in rural areas, has not been appraised.'].join(' ')},
+  {id:'hra13',on:1,t:'The Habitats Regulations Assessment',
+   x:c=>['The HRA could not rule out adverse effects on the integrity of protected sites at plan level and recommended a mitigation measure that the department did not accept (pp21 and 26).',
+    'I ask that the recommendation is adopted, and that the final NPS explains how project-level assessments will deal with farmland used by birds from protected sites.'].join(' ')}]},
+ {n:14,q:'Are there any other comments you would like to make in relation to any aspect of this NPS? Please specify the relevant sections/paragraph(s).',
+  st:null,mine:true,pts:[
+  {id:'longmarsh',on:1,t:'Longmarsh as a test case',
+   x:c=>[v(['Longmarsh Green Energy (EN0110048) shows what this policy would mean on the ground.','The Longmarsh Green Energy proposal (EN0110048) is a real test of this policy.']),
+    'It combines a data centre of about 1 GW, up to ten buildings up to 25 m high on up to 70 ha, with a large solar scheme, mostly on land predicted to be best and most versatile, with the data centre zone almost entirely in Flood Zone 3.',
+    'I ask the government to test the final NPS against schemes like this before it is designated.'].join(' ')},
+  {id:'engage',on:1,t:'Earlier, fuller information for communities',
+   x:c=>['Communities should see a data centre\'s water use, energy demand, cooling method, noise and lighting at the first consultation, not only in the final application. The NPS should require this information at pre-application stage.'].join(' ')}]}
+];
+
+function npsBuildForm(){
+  const o=[];
+  for(const Q of NPSQ){
+    o.push(`<div class="nps-q" data-q="${Q.n}"><div class="nps-qn">Question ${Q.n}</div><p class="nps-qt">${esc(Q.q)}</p>`);
+    if(Q.kind==='areas'){o.push('<div class="lt-grid">'+Q.areas.map(a=>`<label class="lt-opt"><input type="checkbox" data-area="${a[0]}" ${a[2]?'checked':''}><span>${esc(a[1])}</span></label>`).join('')+'</div></div>');continue}
+    if(Q.st)o.push(`<label class="lt-lab">Your answer <select class="nps-st">${Q.st.map(s=>`<option>${s}</option>`).join('')}</select></label>`);
+    o.push('<div class="lt-grid">'+Q.pts.map(p=>`<label class="lt-opt"><input type="checkbox" data-pt="${p.id}" ${p.on?'checked':''}><span>${esc(p.t)}</span></label>`).join('')+'</div>');
+    o.push(`<label class="lt-lab">Add your own sentences (optional)<textarea class="nps-own" rows="2"></textarea></label></div>`);
+  }
+  $('#nps-qs').innerHTML=o.join('');
+}
+function npsOpen(loc){
+  const dlg=$('#npsDlg');dlg.hidden=false;document.body.classList.add('dlg-open');
+  if(!$('#nps-qs').children.length)npsBuildForm();
+  NPSCTX=null;$('#nps-where').hidden=!loc;
+  if(!loc){$('#nps-where').textContent='';return}
+  $('#nps-where').textContent='Working out what is near you…';$('#nps-pc').value=loc.postcode||'';
+  letterContext(loc).then(c=>{NPSCTX=c;
+    const bits=[`data centre zone ${km(c.d.dc)}`,`nearest solar area ${km(c.d.panels)}`];
+    if(c.fz)bits.push(`your spot is in Flood Zone ${c.fz.slice(2)}`);
+    $('#nps-where').textContent=`${loc.title}: `+bits.join(' · ')+'. These are added to your answers where they fit.';
+    if(!$('#nps-loc').value.trim()){const out=(loc.postcode||'').split(' ')[0];
+      $('#nps-loc').value=`${c.vill&&c.vill.d<2500?(c.vill.d<1300?'':'Near ')+c.vill.name+', ':''}west Norfolk${out?' ('+out+')':''}, ${c.d.panels<1?'inside an area proposed for solar panels':km(c.d.panels)+' from the nearest solar area'} and ${km(c.d.dc)} from the data centre zone proposed in the Longmarsh Green Energy scheme (EN0110048)`}
+  }).catch(()=>{$('#nps-where').textContent=loc.title})}
+function npsAnswers(){
+  const seed=[...($('#nps-mine').value+$('#nps-loc').value+Date.now())].reduce((a,ch)=>(a*31+ch.charCodeAt(0))>>>0,11);R=rng(seed);
+  const c=NPSCTX;const org=document.querySelector('input[name="npswho"]:checked').value==='org';const A=[];
+  A.push({n:1,q:'Are you responding as an individual or on behalf of an organisation?',a:org?'On behalf of an organisation.':'As an individual.'});
+  if(org){A.push({n:2,q:'If responding on behalf of an organisation, which of the following best describes your organisation?',a:$('#nps-orgtype').value+'.'});
+    A.push({n:3,q:'If responding on behalf of an organisation, please provide the organisation’s name.',a:$('#nps-org').value.trim()||'[Organisation name]'})}
+  const loc=$('#nps-loc').value.trim();
+  A.push({n:4,q:'Where are you, as an individual or organisation, based geographically in the UK?',a:loc?loc.replace(/\.?$/,'.'):'[Where you are based, e.g. village and county]'});
+  for(const Q of NPSQ){const box=document.querySelector(`.nps-q[data-q="${Q.n}"]`);
+    if(Q.kind==='areas'){const ar=[...box.querySelectorAll('input[data-area]:checked')].map(i=>Q.areas.find(a=>a[0]===i.dataset.area)[1]);
+      A.push({n:5,q:Q.q,a:ar.length?ar.join('; ')+'. '+v(['I am particularly concerned with how the NPS would apply to large data centres proposed on farmland in rural areas, such as Longmarsh Green Energy in west Norfolk.','My main interest is how the NPS would apply to large data centres proposed on rural farmland, such as the Longmarsh Green Energy scheme in west Norfolk.']):'[Your area of interest]'});continue}
+    const st=Q.st?box.querySelector('.nps-st').value:null;
+    const pts=[...box.querySelectorAll('input[data-pt]:checked')].map(i=>Q.pts.find(p=>p.id===i.dataset.pt));
+    const own=box.querySelector('.nps-own').value.trim();
+    const parts=[];
+    if(Q.mine&&$('#nps-mine').value.trim())parts.push($('#nps-mine').value.trim());
+    if(st&&st!=='No view')parts.push((Q.pre&&Q.pre[st])||(st+'.'));
+    for(const p of pts)parts.push(p.x(c));
+    if(own)parts.push(own);
+    if(!parts.length)parts.push(st==='No view'?'No view.':'No further comments.');
+    else if(st==='No view'&&!pts.length&&!own)parts.unshift('No view.');
+    A.push({n:Q.n,q:Q.q,a:parts.join('\n\n')});
+  }
+  return A;
+}
+function npsMake(){
+  const A=npsAnswers();
+  $('#nps-out').innerHTML=A.map(x=>`<div class="nps-ans"><div class="nps-qn">Question ${x.n} <button class="btn nps-cp" type="button" data-n="${x.n}">Copy</button></div><p class="nps-qt">${esc(x.q)}</p><textarea rows="${Math.min(14,Math.max(2,Math.ceil(x.a.length/85)+x.a.split('\n').length))}" data-n="${x.n}" data-q="${esc(x.q)}" spellcheck="true">${esc(x.a)}</textarea></div>`).join('');
+  $('#nps-step2').hidden=false;$('#nps-step2').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function npsWhole(){
+  const today=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+  const org=document.querySelector('input[name="npswho"]:checked').value==='org';
+  const nm=$('#nps-name').value.trim(),pc=$('#nps-pc').value.trim().toUpperCase();
+  const ans=[...document.querySelectorAll('#nps-out textarea')].map(t=>`Question ${t.dataset.n}: ${t.dataset.q}\n\n${t.value.trim()}`).join('\n\n\n');
+  return `Response to the consultation on the draft National Policy Statement for Data Centres
+With reference to Longmarsh Green Energy (Planning Inspectorate ref. EN0110048)
+
+From: ${nm||'[Your name]'}${org?', on behalf of '+($('#nps-org').value.trim()||'[Organisation]'):''}
+${pc?'Postcode: '+pc+'\n':''}Date: ${today}
+
+To: Data Centre Growth Policy Team, Department for Business, Innovation, Science and Trade (datacentrenps@dsit.gov.uk)
+
+I am responding ${org?'on behalf of an organisation':'as an individual'}. My answers to the consultation questions are set out below. Paragraph numbers refer to the draft NPS published on 28 October 2026.${$('#nps-conf').checked?'\n\nI ask that this response is treated as confidential.':''}
+
+
+${ans}
+
+
+${nm||'[Your name]'}`;
+}
+$('#nps-close').onclick=()=>{$('#npsDlg').hidden=true;document.body.classList.remove('dlg-open')};
+$('#npsDlg').addEventListener('click',e=>{if(e.target.id==='npsDlg')$('#nps-close').onclick()});
+document.querySelectorAll('input[name="npswho"]').forEach(r=>r.onchange=()=>{$('#nps-orgbox').hidden=document.querySelector('input[name="npswho"]:checked').value!=='org'});
+$('#nps-make').onclick=npsMake;$('#nps-again').onclick=npsMake;
+$('#nps-out').addEventListener('click',async e=>{const b=e.target.closest('.nps-cp');if(!b)return;const t=document.querySelector(`#nps-out textarea[data-n="${b.dataset.n}"]`);
+  try{await navigator.clipboard.writeText(t.value);toast(`Answer to Question ${b.dataset.n} copied`)}catch(_){t.select();toast('Text selected. Press Ctrl+C or Cmd+C to copy.')}});
+$('#nps-copyall').onclick=async()=>{const t=npsWhole();try{await navigator.clipboard.writeText(t);toast('Whole response copied. Paste it into your email.')}catch(_){toast('Copy was blocked by the browser. Use Print instead.')}};
+$('#nps-print').onclick=()=>{const t=npsWhole();const w=window.open('','_blank');if(!w){toast('Allow pop-ups to print, or use Copy as one response.');return}
+  w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>Response to the draft NPS for Data Centres</title><style>@page{size:A4;margin:22mm}body{font:11.5pt/1.5 Georgia,serif;color:#000;white-space:pre-wrap;max-width:170mm;margin:0 auto}</style></head><body>${esc(t)}</body></html>`);
+  w.document.close();w.focus();setTimeout(()=>w.print(),300)};
+async function npsStartPc(pc){try{const r=await fetch('https://api.postcodes.io/postcodes/'+encodeURIComponent(pc));const j=await r.json();if(j.status!==200)throw new Error();
+  const {longitude:lon,latitude:lat,postcode}=j.result;npsOpen({lon,lat,title:postcode,postcode})}catch(_){toast('That postcode was not found. Check it, or start without a postcode.')}}
+$('#npspcform').addEventListener('submit',e=>{e.preventDefault();const pc=$('#npspc').value.trim();if(pc)npsStartPc(pc);else npsOpen(null)});
+$('#npsnopc').onclick=()=>npsOpen(null);
+$('#npsStart2').onclick=()=>{$('#npspc').scrollIntoView({behavior:'smooth',block:'center'});$('#npspc').focus()};
+
 $('#grab').onclick=()=>$('#panel').classList.toggle('min');
 
 $('#pcform').addEventListener('submit',async e=>{e.preventDefault();const pc=$('#pc').value.trim();if(!pc)return;

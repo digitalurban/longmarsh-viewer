@@ -1,6 +1,6 @@
 # Longmarsh Data Centre/Solar Farm Viewer
 
-An independent, interactive 3D map of the proposed **Longmarsh Green Energy** scheme in west Norfolk (PINS ref. EN0110048): solar panels, battery storage, the data centre campus, substations, overhead lines and underground cable routes. It is meant to help residents see where each element sits relative to their own home and village during the pre-application consultation (15 October to 26 November 2026).
+An independent, interactive 3D map of the proposed **Longmarsh Green Energy** scheme in west Norfolk (PINS ref. EN0110048): solar panels, battery storage, the data centre campus, substations, overhead lines and underground cable routes. It is meant to help residents see where each element sits relative to their own home and village through the pre-application stage. The developer's consultation ran from 15 October to 26 November 2026. The viewer now also covers the government's consultation on the draft National Policy Statement for Data Centres (open until 11.59pm on 8 January 2027), with a topic-by-topic summary of the draft and a tool that drafts answers to its 14 consultation questions (the **Data centre response** tab).
 
 It is a static site with no build step and no API keys, so it runs on GitHub Pages as it is. The basemap is **OpenStreetMap**, and an aerial view (Esri) is one click away.
 
