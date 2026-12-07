@@ -27,7 +27,7 @@ feats = []
 for key, label in [('west', 'Western Site solar'), ('dc', 'data centre zone'), ('east', 'Eastern Site solar')]:
     from shapely.geometry import LineString
     ring = LineString(W.buffer(REF[key], 128).exterior.coords)
-    feats.append({'type': 'Feature', 'properties': {'kind': 'ring', 'ref': key, 'label': f'{REF[key]/1000:.1f} km: as close as the {label}'},
+    feats.append({'type': 'Feature', 'properties': {'kind': 'ring', 'ref': key, 'label': f'{REF[key]/1000:.1f} km: same distance as the {label}'},
                   'geometry': mapping(transform(TB, ring))})
 # brownfield
 addr = dict(x.split('|', 1) for x in open('' + R + '/method/brownfield_addresses.txt').read().strip().split(';'))
